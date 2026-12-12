@@ -69,6 +69,9 @@ public partial class App : Application
             // 屏幕分辨率 ≤1080P（1920×1080）时切换为系统微软雅黑，保证低分辨率下文本清晰。
             // 合规说明：微软雅黑为微软专有字体，不随应用分发字体文件，仅按名称引用系统自带字体。
             ApplyResolutionBasedFont(desktop.MainWindow);
+
+            // 按上次选择恢复桌面小宠物
+            Features.DesktopPet.PetService.ApplySaved();
         }
 
         base.OnFrameworkInitializationCompleted();

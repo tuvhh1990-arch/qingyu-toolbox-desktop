@@ -192,6 +192,21 @@
 								<ToggleButton VerticalAlignment="Top"
 											  Classes="Switch"
 											  DockPanel.Dock="Right"
+											  IsChecked="{Binding DesktopPet, Mode=TwoWay}" />
+								<StackPanel HorizontalAlignment="Left">
+									<TextBlock FontSize="16"
+											   FontWeight="DemiBold"
+											   Text="桌面小宠物" />
+									<TextBlock Margin="0,12,70,0" Width="650"
+											   Foreground="{DynamicResource SukiLowText}"
+											   Text="在桌面右下角放一只晴雨吉祥物：左键拖动位置，双击回到主界面，右键可隐藏或退出。"
+											   TextWrapping="Wrap"/>
+								</StackPanel>
+							</DockPanel>
+							<DockPanel>
+								<ToggleButton VerticalAlignment="Top"
+											  Classes="Switch"
+											  DockPanel.Dock="Right"
 											  IsChecked="{Binding BackgroundAnimations}" />
 								<StackPanel HorizontalAlignment="Left">
 									<TextBlock FontSize="16"

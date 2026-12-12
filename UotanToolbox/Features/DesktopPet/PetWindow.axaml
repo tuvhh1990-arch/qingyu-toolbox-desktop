@@ -1,0 +1,22 @@
+<Window x:Class="UotanToolbox.Features.DesktopPet.PetWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="晴雨小宠物"
+        Width="190"
+        Height="215"
+        CanResize="False"
+        ShowInTaskbar="False"
+        SystemDecorations="None"
+        Topmost="True"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        WindowStartupLocation="Manual">
+    <Grid Background="Transparent">
+        <Image x:Name="Pet" Stretch="Uniform" RenderTransformOrigin="0.5,0.9">
+            <Image.RenderTransform>
+                <TranslateTransform />
+            </Image.RenderTransform>
+        </Image>
+        <Border x:Name="HitArea" Background="Transparent" Cursor="SizeAll" PointerPressed="OnPetPressed" />
+    </Grid>
+</Window>

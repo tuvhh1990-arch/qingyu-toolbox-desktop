@@ -42,6 +42,8 @@ public partial class SettingsViewModel : MainPageBase
     [ObservableProperty] private SukiBackgroundStyle _backgroundStyle;
     [ObservableProperty] private bool _backgroundAnimations;
     [ObservableProperty] private bool _backgroundTransitions;
+    // 桌面小宠物开关（持久化在 Settings.Default.DesktopPet）
+    [ObservableProperty] private bool _desktopPet;
     [ObservableProperty] private bool _useNative = false;
     [ObservableProperty] private bool _useDebug = false;
     [ObservableProperty] private string _currentVersion = Global.currentVersion;
@@ -52,6 +54,7 @@ public partial class SettingsViewModel : MainPageBase
     [ObservableProperty] private string _kCN = "@剧毒的KCN\r\n安装器开发";
     [ObservableProperty] private string _aCA = "@小太阳ACA\r\n依赖支持";
     private string? _customShader;
+    private bool _petReady;
 
     private static string GetTranslation(string key)
     {
@@ -79,6 +82,8 @@ public partial class SettingsViewModel : MainPageBase
         _ = CheckBinVersion();
         AvailableBackgroundStyles = new AvaloniaList<SukiBackgroundStyle>(Enum.GetValues<SukiBackgroundStyle>());
         AvailableColors = _theme.ColorThemes;
+        DesktopPet = UotanToolbox.Settings.Default.DesktopPet;
+        _petReady = true;
 
         IsLightTheme = _theme.ActiveBaseTheme == ThemeVariant.Light;
         _theme.OnBaseThemeChanged += variant =>
@@ -145,6 +150,16 @@ public partial class SettingsViewModel : MainPageBase
     }
 
     [RelayCommand]
+    partial void OnDesktopPetChanged(bool value)
+    {
+        if (!_petReady)
+        {
+            return;
+        }
+
+        Features.DesktopPet.PetService.SetEnabled(value);
+    }
+
     private void SwitchToColorTheme(SukiColorTheme colorTheme)
     {
         _theme.ChangeColorTheme(colorTheme);

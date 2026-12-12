@@ -26,5 +26,8 @@
       <Setting Name="UISkin" Type="System.String" Scope="User">
       <Value Profile="(Default)">classic</Value>
     </Setting>
+    <Setting Name="DesktopPet" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

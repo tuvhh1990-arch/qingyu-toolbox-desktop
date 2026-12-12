@@ -118,5 +118,17 @@ namespace UotanToolbox {
                 this["UISkin"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool DesktopPet {
+            get {
+                return ((bool)(this["DesktopPet"]));
+            }
+            set {
+                this["DesktopPet"] = value;
+            }
+        }
     }
 }

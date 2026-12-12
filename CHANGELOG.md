@@ -6,6 +6,10 @@
 
 ### 新增
 
+- **桌面小宠物**：把晴雨吉祥物放到桌面右下角
+  - 无边框透明置顶窗口，左键拖动换位置，双击回到主界面，右键菜单可隐藏或退出
+  - 设置页新增「桌面小宠物」开关，状态持久保存在 `Settings.Default.DesktopPet`，下次启动自动恢复
+  - 新增 `Features/DesktopPet/`（`PetWindow` + `PetService`）与 `Assets/mascot.png`
 - **晴雨紫配色**：SukiUI 只内置蓝/绿/红/橙，新增自定义配色「晴雨紫」（主色 `#7C3AED`、强调色 `#C084FC`，与官网一致），启动即启用
   - 新增 `Common/QingyuColorTheme.cs`，通过 `SukiTheme.AddColorThemes` 注册，设置页的配色列表里可直接切换
   - 已切换过其他颜色的用户仍可在「设置 → 配色」里自行换回
