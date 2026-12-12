@@ -98,6 +98,8 @@ public partial class MainViewModel : ObservableObject
 
             ActivePage = page;
         };
+        // 注册并启用晴雨品牌紫（其余配色仍可在设置里切换）
+        Common.QingyuColorTheme.Apply();
         Themes = _theme.ColorThemes;
         BaseTheme = _theme.ActiveBaseTheme;
         _theme.OnBaseThemeChanged += variant =>

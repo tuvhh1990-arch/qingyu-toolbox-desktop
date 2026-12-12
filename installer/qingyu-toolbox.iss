@@ -4,7 +4,7 @@
 
 #define MyAppName "晴雨工具箱"
 #define MyAppNameEn "Qingyu Toolbox"
-#define MyAppVersion "1.0.5"
+#define MyAppVersion "1.0.6"
 #define MyAppPublisher "晴雨"
 #define MyAppExeName "QingyuToolbox.exe"
 #define MyAppUrl "https://github.com/tuvhh1990-arch/qingyu-toolbox-desktop"

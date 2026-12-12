@@ -13,9 +13,9 @@
 		<PublishAot>False</PublishAot>
 		<PackageIcon>OIG.N5o-removebg-preview.png</PackageIcon>
 		<ProduceReferenceAssembly>False</ProduceReferenceAssembly>
-		<AssemblyVersion>1.0.5.0</AssemblyVersion>
-		<FileVersion>1.0.5.0</FileVersion>
-		<Version>1.0.5</Version>
+		<AssemblyVersion>1.0.6.0</AssemblyVersion>
+		<FileVersion>1.0.6.0</FileVersion>
+		<Version>1.0.6</Version>
 		<Product>晴雨工具箱</Product>
 		<AssemblyTitle>晴雨工具箱</AssemblyTitle>
 		<Description>基于 UotanToolboxNT 修改的安卓工具箱</Description>
