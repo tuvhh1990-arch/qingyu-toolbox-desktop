@@ -1,0 +1,249 @@
+﻿<UserControl x:Class="UotanToolbox.Features.Basicflash.BasicflashView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:basicflash="clr-namespace:UotanToolbox.Features.Basicflash"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:suki="clr-namespace:SukiUI.Controls;assembly=SukiUI"
+			 xmlns:assets="clr-namespace:UotanToolbox.Assets;assembly=QingyuToolbox"
+             xmlns:theme="clr-namespace:SukiUI.Theme;assembly=SukiUI"
+             d:DesignHeight="800"
+             d:DesignWidth="1024"
+             x:DataType="basicflash:BasicflashViewModel"
+             mc:Ignorable="d">
+	<ScrollViewer VerticalScrollBarVisibility="Hidden">
+		<StackPanel Margin="15">
+			<StackPanel Orientation="Horizontal">
+				<!--  Unlock  -->
+		<suki:GlassCard Width="630" Margin="10">
+			<suki:BusyArea Name="BusyUnlock"
+							BusyText="{x:Static assets:Resources.Basicflash_Executing}">
+				<StackPanel Name="UnlockPanel">
+					<TextBlock HorizontalAlignment="Left"
+								FontSize="15"
+								FontWeight="DemiBold"
+								Text="{x:Static assets:Resources.Basicflash_NormalUnlock}" />
+					<StackPanel Orientation="Vertical" Margin="15 10 0 0">
+						<StackPanel Orientation="Horizontal" Spacing="5">
+							<TextBlock Width="90" VerticalAlignment="Center" Text="{x:Static assets:Resources.Basicflash_UnlockFileUnlock}"></TextBlock>
+							<TextBox Width="353" Name="UnlockFile" theme:TextBoxExtensions.AddDeleteButton="True"/>
+							<Button Width="115"
+									Height="35"
+									Click="OpenUnlockFile"
+									Content="{x:Static assets:Resources.Common_ChooseFile}">
+							</Button>
+						</StackPanel>
+						<StackPanel Orientation="Vertical" Spacing="10">
+							<StackPanel Orientation="Horizontal" Spacing="5">
+								<TextBlock Width="90" VerticalAlignment="Center" Text="{x:Static assets:Resources.Basicflash_CodeUnlock}"></TextBlock>
+								<ComboBox Name="UnlockBand" Width="130"/>
+								<TextBox Margin="-5 0 0 0" Name="UnlockCode" Width="348" theme:TextBoxExtensions.AddDeleteButton="True"/>
+							</StackPanel>
+							<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="120">
+								<Button Click="Unlock" Content="{x:Static assets:Resources.Basicflash_UnlockNow}"></Button>
+								<Button Click="Lock" Content="{x:Static assets:Resources.Basicflash_RelockBL}"></Button>
+							</StackPanel>
+						</StackPanel>
+					</StackPanel>
+				</StackPanel>
+			</suki:BusyArea>
+		</suki:GlassCard>
+
+		<!--  Unlock with command  -->
+		<suki:GlassCard Width="310" Margin="10">
+			<suki:BusyArea Name="BusyBaseUnlock"
+							BusyText="{x:Static assets:Resources.Basicflash_Executing}">
+				<StackPanel Name="BaseUnlockPanel" Orientation="Vertical" Spacing="10">
+					<TextBlock HorizontalAlignment="Left"
+								FontSize="15"
+								FontWeight="DemiBold"
+								Text="{x:Static assets:Resources.Basicflash_BasicCommandUnlock}" />
+					<ComboBox Name="SimpleContent" Width="220" Margin="0 10"/>
+					<StackPanel Spacing="15">
+						<Button Width="210" Click="BaseUnlock">
+							<TextBlock>
+								<avalonia:MaterialIcon Kind="Reload" />
+								<TextBlock Text="{x:Static assets:Resources.Basicflash_ExecuteUnlockCommand}" />
+							</TextBlock>
+						</Button>
+					</StackPanel>
+				</StackPanel>
+			</suki:BusyArea>
+		</suki:GlassCard>
+			</StackPanel>
+			<StackPanel Orientation="Horizontal">
+				<!--  Flash recovery  -->
+		<suki:GlassCard Width="630" Margin="10">
+			<suki:BusyArea Name="BusyFlash"
+							BusyText="{x:Static assets:Resources.Basicflash_Executing}">
+				<StackPanel Name="FlashRecovery">
+					<TextBlock HorizontalAlignment="Left"
+								FontSize="15"
+								FontWeight="DemiBold"
+								Text="{x:Static assets:Resources.Basicflash_FlashRecovery}" />
+					<StackPanel Orientation="Horizontal" Spacing="5" Margin="15 10 0 0">
+						<TextBlock VerticalAlignment="Center" Text="{x:Static assets:Resources.Basicflash_ChooseRecovery}"></TextBlock>
+						<TextBox Width="355" Name="RecFile" theme:TextBoxExtensions.AddDeleteButton="False"/>
+						<Button Height="35" Click ="OpenRecFile" Content="{x:Static assets:Resources.Common_ChooseFile}"></Button>
+					</StackPanel>
+					<StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="15" Margin="0 10 0 0">
+						<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="25">
+							<Button Width="166"
+									HorizontalAlignment="Left"
+									Padding="8"
+									Click="FlashToRec">
+								<TextBlock>
+									<avalonia:MaterialIcon Kind="Android" />
+									<TextBlock Text="{x:Static assets:Resources.Basicflash_ToRecovery}" />
+								</TextBlock>
+							</Button>
+							<Button Width="166"
+									HorizontalAlignment="Left"
+									Padding="8"
+									Click="FlashToRecA">
+								<TextBlock>
+									<avalonia:MaterialIcon Kind="NetworkOutline" />
+									<TextBlock Text="{x:Static assets:Resources.Basicflash_ToRecoveryAPart}" />
+								</TextBlock>
+							</Button>
+							<Button Width="166"
+									HorizontalAlignment="Left"
+									Padding="8"
+									Click="FlashToRecB">
+								<TextBlock>
+									<avalonia:MaterialIcon Kind="NetworkPos" />
+									<TextBlock Text="{x:Static assets:Resources.Basicflash_ToRecoveryBPart}" />
+								</TextBlock>
+							</Button>
+						</StackPanel>
+						<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="25">
+							<Button Width="166"
+									HorizontalAlignment="Left"
+									Padding="8"
+									Click="BootRec">
+								<TextBlock>
+									<avalonia:MaterialIcon Kind="ProgressDownload" />
+									<TextBlock Text="{x:Static assets:Resources.Basicflash_TempBoot}" />
+								</TextBlock>
+							</Button>
+							<Button Width="166"
+									HorizontalAlignment="Left"
+									Padding="8"
+									Click="FlashToBootA">
+								<TextBlock>
+									<avalonia:MaterialIcon Kind="ProgressDownload" />
+									<TextBlock Text="{x:Static assets:Resources.Basicflash_ToBootAPart}" />
+								</TextBlock>
+							</Button>
+							<Button Width="166"
+									HorizontalAlignment="Left"
+									Padding="8"
+									Click="FlashToBootB">
+								<TextBlock>
+									<avalonia:MaterialIcon Kind="ProgressDownload" />
+									<TextBlock Text="{x:Static assets:Resources.Basicflash_ToBootBPart}" />
+								</TextBlock>
+							</Button>
+						</StackPanel>
+					</StackPanel>
+				</StackPanel>
+			</suki:BusyArea>
+		</suki:GlassCard>
+
+			<!--  Reboot  -->
+		<suki:GlassCard Width="310" Margin="10">
+				<suki:BusyArea Name="BusyReboot"
+								BusyText="{x:Static assets:Resources.Basicflash_Executing}">
+					<StackPanel Name="RebootPanel" Orientation="Vertical" Spacing="10">
+						<TextBlock HorizontalAlignment="Left"
+									FontSize="15"
+									FontWeight="DemiBold"
+									Text="{x:Static assets:Resources.Basicflash_MoreReboot}" />
+						<ComboBox Name="RebootComm" Width="220" Margin="0 10"/>
+						<StackPanel Spacing="15">
+							<Button Width="210" Click="MoreReboot">
+								<TextBlock>
+									<avalonia:MaterialIcon Kind="Reload" />
+									<TextBlock Text="{x:Static assets:Resources.Basicflash_ExecuteReboot}" />
+								</TextBlock>
+							</Button>
+						</StackPanel>
+					</StackPanel>
+				</suki:BusyArea>
+			</suki:GlassCard>
+			</StackPanel>
+			<StackPanel Orientation="Horizontal">
+				<!--  Patch Boot Image  -->
+		<suki:GlassCard Width="630" Margin="10">
+			<suki:BusyArea Name="BusyPatch"
+							BusyText="{x:Static assets:Resources.Basicflash_PatchBoot}">
+				<StackPanel Name="PanelPatch">
+					<TextBlock HorizontalAlignment="Left"
+								FontSize="15"
+								FontWeight="DemiBold"
+								Text="{x:Static assets:Resources.Basicflash_RepairBoot}" />
+					<TextBlock HorizontalAlignment="Center" FontSize="12" Text="{x:Static assets:Resources.Basicflash_MagiskOrKSU}"/>
+					<StackPanel Orientation="Horizontal" Spacing="5" Margin="15 -5 0 0">
+						<TextBlock Width="60" VerticalAlignment="Center" Text="{x:Static assets:Resources.Basicflash_ChooseMagisk}"></TextBlock>
+						<TextBox Width="385" Name="MagiskFile" theme:TextBoxExtensions.AddDeleteButton="True"/>
+						<Button Width="110" Height="35" Click ="OpenMagiskFile" Content="{x:Static assets:Resources.Common_ChooseFile}"></Button>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal" Spacing="5" Margin="15 0 0 0">
+						<TextBlock Width="60" VerticalAlignment="Center" Text="{x:Static assets:Resources.Basicflash_ChooseBoot}"></TextBlock>
+						<TextBox Width="385" Name="BootFile" theme:TextBoxExtensions.AddDeleteButton="True"/>
+						<Button Width="110" Height="35" Click ="OpenBootFile" Content="{x:Static assets:Resources.Common_ChooseFile}"></Button>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<StackPanel Orientation="Vertical" VerticalAlignment="Center" Margin="15,10,0,0" Spacing="10">
+							<StackPanel Orientation="Horizontal" Spacing="4" Margin="0 -15 0 0">
+								<TextBox Width="225" Name="PREINITDEVICE" Margin="-5 0 0 0" Watermark="{x:Static assets:Resources.Basicflash_PreinitDevice}" theme:TextBoxExtensions.AddDeleteButton="True"/>
+								<ComboBox Width="225" Name="ArchList"/>
+							</StackPanel>
+							<StackPanel Orientation="Horizontal" Spacing="0" Margin="0 -5 0 0">
+								<CheckBox Width="140" Name="LEGACYSAR" FontSize="13" Content="{x:Static assets:Resources.Basicflash_ForceRootfs}" IsChecked="True"/>
+								<CheckBox Width="170" Name="KEEPFORCEENCRYPT" FontSize="13" Content="{x:Static assets:Resources.Basicflash_KeepStrongEncryption}" IsChecked="True"/>
+							</StackPanel>
+							<StackPanel Orientation="Horizontal" Spacing="0">
+								<CheckBox Width="140" Name="RECOVERYMODE" FontSize="13" Content="{x:Static assets:Resources.Basicflash_InstallToRecovery}"/>
+								<CheckBox Width="170" Name="KEEPVERITY" FontSize="13" Content="{x:Static assets:Resources.Basicflash_KeepAVBOrDM}" IsChecked="True"/>
+							</StackPanel>
+						</StackPanel>
+						<StackPanel>
+							<CheckBox Margin="-135 65 0 0" Width="140" Name="PATCHVBMETAFLAG" FontSize="13" Content="{x:Static assets:Resources.Basicflash_RepairVbmeta}"/>
+						</StackPanel>
+						<StackPanel>
+							<Button Width="110" Height="100" Margin="0,5,0,0" Click="StartPatch">
+								<TextBlock Text="{x:Static assets:Resources.Basicflash_Start}"/>
+							</Button>
+						</StackPanel>
+					</StackPanel>
+				</StackPanel>
+			</suki:BusyArea>
+		</suki:GlassCard>
+
+		<!--    -->
+		<suki:GlassCard Width="310" Margin="10">
+			<suki:BusyArea Name="BusyInstall"
+							BusyText="{x:Static assets:Resources.Basicflash_Easyinstall}">
+				<StackPanel Name="InstallZIP" Orientation="Vertical" Spacing="15">
+					<TextBlock HorizontalAlignment="Left"
+								FontSize="15"
+								FontWeight="DemiBold"
+								Text="{x:Static assets:Resources.Basicflash_EasyFlash}" />
+					<StackPanel Spacing="20">
+						<Button Width="220" Click="FlashMagisk" Content="{x:Static assets:Resources.Basicflash_FlashChosenMagisk}" />
+						<Button Width="220" Click="DisableOffRec" Content="{x:Static assets:Resources.Basicflash_PreventRecoverOfficialRecovery}" />
+						<Button Width="220" Click="SyncAB" Content="{x:Static assets:Resources.Basicflash_SyncABPart}" />
+					</StackPanel>
+					<StackPanel Orientation="Horizontal" Spacing="10" Margin="20,5,0,0">
+						<RadioButton Name="TWRPInstall" FontSize="13" Content="TWRP Install" GroupName="FormatContent" IsChecked="True"/>
+						<RadioButton Name="ADBSideload" FontSize="13" Content="ADB Sideload" GroupName="FormatContent"/>
+					</StackPanel>
+				</StackPanel>
+			</suki:BusyArea>
+		</suki:GlassCard>
+			</StackPanel>
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>

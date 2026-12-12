@@ -1,0 +1,276 @@
+﻿<suki:SukiWindow x:Class="UotanToolbox.MainView"
+                 xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+				 xmlns:converters="clr-namespace:SukiUI.Demo.Converters"
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                 xmlns:demo="clr-namespace:UotanToolbox"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:suki="clr-namespace:SukiUI.Controls;assembly=SukiUI"
+				 xmlns:assets="clr-namespace:UotanToolbox.Assets;assembly=QingyuToolbox"
+                 Title="{x:Static assets:Resources.Main_Title}"
+                 d:DesignHeight="900"
+                 d:DesignWidth="1260"
+                 x:DataType="demo:MainViewModel"
+                 Background="{Binding SkinWindowBackground}"
+                 BackgroundAnimationEnabled="{Binding AnimationsEnabled}"
+				 BackgroundShaderFile="{Binding CustomShaderFile}"
+				 BackgroundStyle="{Binding BackgroundStyle}"
+				 BackgroundTransitionsEnabled="{Binding TransitionsEnabled}"
+				 CanResize="{Binding WindowLocked}"
+                 WindowStartupLocation="CenterScreen"
+				 CanMaximize="False"
+                 Icon="Assets/OIG.N5o-removebg-preview.png"
+                 IsMenuVisible="False"
+                 ShowTitlebarBackground="False"
+                 mc:Ignorable="d">
+	<suki:SukiWindow.Hosts>
+		<suki:SukiToastHost Manager="{Binding ToastManager}"/>
+		<suki:SukiDialogHost Manager="{Binding DialogManager}"/>
+	</suki:SukiWindow.Hosts>
+	<suki:SukiWindow.LogoContent>
+		<avalonia:MaterialIcon Width="20"
+                               Height="20"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource SukiPrimaryColor}"
+                               Kind="ToolboxOutline" >
+			<avalonia:MaterialIcon.Transitions>
+				<Transitions>
+					<BrushTransition Property="Foreground" Duration="{DynamicResource ShortAnimationDuration}" />
+				</Transitions>
+			</avalonia:MaterialIcon.Transitions>
+		</avalonia:MaterialIcon>
+	</suki:SukiWindow.LogoContent>
+
+	<suki:SukiWindow.RightWindowTitleBarControls>
+		<Button Classes="Basic Rounded WindowControlsButton">
+			<avalonia:MaterialIcon Kind="Cog" Foreground="{DynamicResource SukiText}" />
+			<Button.Flyout>
+				<Flyout>
+					<Panel>
+						<Border CornerRadius="15" Margin="10" BoxShadow="{DynamicResource SukiPopupShadow}"></Border>
+						<Border Margin="10" CornerRadius="15"
+                                ClipToBounds="True" MinWidth="200"
+                                Background="{DynamicResource SukiCardBackground}"
+                                BorderBrush="{DynamicResource SukiLightBorderBrush}"
+                                BorderThickness="1">
+							<Border Background="{DynamicResource PopupGradientBrush}"
+									Padding="10">
+								<StackPanel Margin="0,0,0,0" Spacing="10">
+									<suki:GlassCard CornerRadius="15" Padding="10">
+										<DockPanel  FlowDirection="LeftToRight">
+											<ToggleSwitch IsChecked="{Binding WindowLocked}" VerticalAlignment="Center" DockPanel.Dock="Right" IsCheckedChanged="SetResize"/>
+											<TextBlock Text="{x:Static assets:Resources.Main_CanResize}" FontSize="14"
+													   FontWeight="DemiBold"
+													   VerticalAlignment="Center" />
+										</DockPanel>
+									</suki:GlassCard>
+									<suki:GlassCard CornerRadius="15" Padding="10">
+											<DockPanel FlowDirection="LeftToRight">
+												<StackPanel Spacing="10">
+													<TextBlock HorizontalAlignment="Left"
+															   FontSize="14"
+															   FontWeight="DemiBold"
+															   Text="{x:Static assets:Resources.Main_QuickReboot}" />
+													<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+														<Button Width="125"
+																HorizontalAlignment="Left"
+																Padding="8"
+																Command="{Binding RebootSys}">
+															<TextBlock>
+																<avalonia:MaterialIcon Kind="Android" />
+																<TextBlock Text="{x:Static assets:Resources.Home_System}"/>
+															</TextBlock>
+														</Button>
+														<Button Width="125"
+																HorizontalAlignment="Left"
+																Padding="8"
+																Command="{Binding RebootRec}">
+															<TextBlock>
+																<avalonia:MaterialIcon Kind="NetworkOutline" />
+																<TextBlock Text="{x:Static assets:Resources.Home_Recovery}"/>
+															</TextBlock>
+														</Button>
+													</StackPanel>
+													<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+														<Button Width="125"
+																HorizontalAlignment="Left"
+																Padding="8"
+																Command="{Binding RebootBL}">
+															<TextBlock>
+																<avalonia:MaterialIcon Kind="ProgressDownload" />
+																<TextBlock Text="{x:Static assets:Resources.Home_Bootloader}"/>
+															</TextBlock>
+														</Button>
+														<Button Width="125"
+																HorizontalAlignment="Left"
+																Padding="8"
+																Command="{Binding RebootFB}">
+															<TextBlock>
+																<avalonia:MaterialIcon Kind="ProgressDownload" />
+																<TextBlock Text="{x:Static assets:Resources.Home_Fastbootd}"/>
+															</TextBlock>
+														</Button>
+													</StackPanel>
+												</StackPanel>
+											</DockPanel>
+										</suki:GlassCard>
+									<suki:GlassCard CornerRadius="15" Padding="10">
+										<DockPanel FlowDirection="LeftToRight">
+											<StackPanel Spacing="10">
+												<TextBlock HorizontalAlignment="Left"
+														   FontSize="14"
+														   FontWeight="DemiBold"
+														   Text="{x:Static assets:Resources.MainView_ADB}" />
+												<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+													<Button Name="Dconnect"
+															Width="125"
+															HorizontalAlignment="Left"
+															Padding="8"
+															Command="{Binding Disconnect}">
+														<TextBlock>
+															<TextBlock Text="{x:Static assets:Resources.MainView_Disconnect}"/>
+														</TextBlock>
+													</Button>
+													<Button Name="Restart"
+															Width="125"
+															HorizontalAlignment="Left"
+															Padding="8"
+															Command="{Binding RestartADB}">
+														<TextBlock>
+															<TextBlock Text="{x:Static assets:Resources.MainView_RestartADB}"/>
+														</TextBlock>
+													</Button>
+												</StackPanel>
+											</StackPanel>
+										</DockPanel>
+									</suki:GlassCard>
+								</StackPanel>
+							</Border>
+						</Border>
+					</Panel>
+				</Flyout>
+			</Button.Flyout>
+		</Button>
+	</suki:SukiWindow.RightWindowTitleBarControls>
+
+	<Panel x:Name="MainContentHost"
+		   Background="{Binding SkinPageBackground}"
+		   HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+		<Image Source="avares://QingyuToolbox/Assets/background.png" Stretch="UniformToFill" Opacity="{Binding SkinBackdropOpacity}" />
+		<Viewbox Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+			<suki:SukiSideMenu x:Name="MainSideMenu"
+							   Background="{Binding SkinSideMenuBackground}"
+							   ItemsSource="{Binding DemoPages}"
+							   SelectedItem="{Binding ActivePage}"
+							   SidebarToggleEnabled="False"
+							   Width="1235"
+							   Height="795"
+							   HorizontalAlignment="Left">
+			<suki:SukiSideMenu.ItemTemplate>
+					<DataTemplate>
+						<suki:SukiSideMenuItem Classes="Compact" Header="{Binding DisplayName}">
+							<suki:SukiSideMenuItem.Icon>
+								<avalonia:MaterialIcon Kind="{Binding Icon}" />
+							</suki:SukiSideMenuItem.Icon>
+						</suki:SukiSideMenuItem>
+					</DataTemplate>
+			</suki:SukiSideMenu.ItemTemplate>
+			<suki:SukiSideMenu.HeaderContent>
+				<StackPanel Orientation="Vertical">
+					<StackPanel>
+						<Image Width="80"
+							   Height="80"
+							   Margin="50"
+							   Source="Assets/OIG.N5o-removebg-preview.png"
+							   ToolTip.Tip="晴雨工具箱" />
+					</StackPanel>
+					<StackPanel Width="150"
+								Margin="0,0,0,30"
+								Spacing="5">
+						<Grid>
+							<TextBlock HorizontalAlignment="Left"
+										FontSize="13"
+										FontWeight="DemiBold"
+										Foreground="{DynamicResource SukiLowText}"
+										Text="{x:Static assets:Resources.Main_Status}"/>
+							<StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+								<Button Theme="{StaticResource ToolboxButton}"
+										Foreground="White"
+										FontSize="13"
+										Content="{Binding Status, Mode=TwoWay}"/>
+							</StackPanel>
+						</Grid>
+						<Grid>
+							<TextBlock HorizontalAlignment="Left"
+										FontSize="13"
+										FontWeight="DemiBold"
+										Foreground="{DynamicResource SukiLowText}"
+										Text="{x:Static assets:Resources.Main_Code}"/>
+							<StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+								<Button Theme="{StaticResource ToolboxButton}"
+										Foreground="White"
+										FontSize="13"
+										Content="{Binding CodeName, Mode=TwoWay}"/>
+							</StackPanel>
+						</Grid>
+						<Grid>
+							<TextBlock HorizontalAlignment="Left"
+										FontSize="13"
+										FontWeight="DemiBold"
+										Foreground="{DynamicResource SukiLowText}"
+										Text="{x:Static assets:Resources.Main_BLStatus}"/>
+							<StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+								<Button Theme="{StaticResource ToolboxButton}"
+										Foreground="White"
+										FontSize="13"
+										Content="{Binding BLStatus, Mode=TwoWay}"/>
+							</StackPanel>
+						</Grid>
+						<Grid>
+							<TextBlock HorizontalAlignment="Left"
+										FontSize="13"
+										FontWeight="DemiBold"
+										Foreground="{DynamicResource SukiLowText}"
+										Text="{x:Static assets:Resources.Main_VABStatus}"/>
+							<StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+								<Button Theme="{StaticResource ToolboxButton}"
+										Foreground="White"
+										FontSize="13"
+										Content="{Binding VABStatus, Mode=TwoWay}"/>
+							</StackPanel>
+						</Grid>
+					</StackPanel>
+				</StackPanel>
+			</suki:SukiSideMenu.HeaderContent>
+			<suki:SukiSideMenu.FooterContent>
+				<StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+					<StackPanel.Styles>
+						<Style Selector="avalonia|MaterialIcon">
+							<Setter Property="Width" Value="25" />
+							<Setter Property="Height" Value="25" />
+						</Style>
+					</StackPanel.Styles>
+					<Button Classes="Basic"
+							Click="OpenTerminal"
+							ToolTip.Tip="{x:Static assets:Resources.Main_OpenTerminal}">
+						<avalonia:MaterialIcon Kind="Terminal" />
+					</Button>
+					<Button Classes="Basic"
+							Command="{Binding OpenURLCommand}"
+							CommandParameter="https://github.com/tuvhh1990-arch/qingyu-toolbox-desktop"
+							ToolTip.Tip="{x:Static assets:Resources.Main_OpenOnGithub}">
+						<avalonia:MaterialIcon Kind="Github" />
+					</Button>
+					<Button Classes="Basic"
+							Command="{Binding OpenURLCommand}"
+							CommandParameter="https://github.com/tuvhh1990-arch/qingyu-toolbox-desktop/issues"
+							ToolTip.Tip="{x:Static assets:Resources.Main_OpenUOTANCommunity}">
+						<avalonia:MaterialIcon Kind="ForumOutline" />
+					</Button>
+				</StackPanel>
+			</suki:SukiSideMenu.FooterContent>
+			</suki:SukiSideMenu>
+		</Viewbox>
+	</Panel>
+</suki:SukiWindow>

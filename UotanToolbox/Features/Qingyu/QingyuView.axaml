@@ -1,0 +1,382 @@
+<UserControl x:Class="UotanToolbox.Features.Qingyu.QingyuView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:avalonia="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:suki="clr-namespace:SukiUI.Controls;assembly=SukiUI"
+             xmlns:qingyu="clr-namespace:UotanToolbox.Features.Qingyu"
+             d:DesignWidth="1024"
+             d:DesignHeight="720"
+             x:DataType="qingyu:QingyuViewModel"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="QyPageBg" Color="#0C1421" />
+        <SolidColorBrush x:Key="QyCardBg" Color="#141E2E" />
+        <SolidColorBrush x:Key="QyCardBorder" Color="#2B3B54" />
+        <SolidColorBrush x:Key="QyTileBg" Color="#1B2739" />
+        <SolidColorBrush x:Key="QyHi" Color="#4E8DF5" />
+        <SolidColorBrush x:Key="QyTextDim" Color="#8FA3BE" />
+        <SolidColorBrush x:Key="QyTextFaint" Color="#6E82A0" />
+        <SolidColorBrush x:Key="QyTrack" Color="#22314A" />
+        <SolidColorBrush x:Key="QyTermBg" Color="#0A111C" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <!--  SukiUI 的 TextBox 模板内部垫了一层近白玻璃底，这里在页面范围内换掉  -->
+        <Style Selector="TextBox /template/ Border#PART_BorderCard">
+            <Setter Property="Background" Value="#0A111C" />
+            <Setter Property="BorderBrush" Value="#1E2C40" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="TextBox /template/ suki|GlassCard#border">
+            <Setter Property="Background" Value="#0A111C" />
+        </Style>
+        <Style Selector="TextBox /template/ TextBlock#floatingWatermark">
+            <Setter Property="Foreground" Value="#5B7292" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border CornerRadius="22" Background="{StaticResource QyPageBg}" ClipToBounds="True">
+        <Grid Margin="14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.62*" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  主视觉  -->
+            <Border Grid.Column="0" CornerRadius="18" ClipToBounds="True">
+                <Grid>
+                    <Image Source="avares://QingyuToolbox/Assets/qingyu-hero.png"
+                           Stretch="UniformToFill"
+                           VerticalAlignment="Center" />
+                    <Border>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="72%,100%">
+                                <GradientStop Offset="0" Color="#8A101C2D" />
+                                <GradientStop Offset="0.55" Color="#6E101B2A" />
+                                <GradientStop Offset="1" Color="#B30A1220" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+
+                    <Border>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                <GradientStop Offset="0" Color="#66152633" />
+                                <GradientStop Offset="0.42" Color="#00121C2A" />
+                                <GradientStop Offset="0.72" Color="#990B1420" />
+                                <GradientStop Offset="1" Color="#F20A121D" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+
+                    <Border HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="0,20,20,0"
+                            Padding="10,6"
+                            CornerRadius="8"
+                            Background="#6614273C"
+                            BorderBrush="#553A5876"
+                            BorderThickness="1">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="晴雨"
+                                       FontSize="20"
+                                       FontWeight="Bold"
+                                       Foreground="White"
+                                       HorizontalAlignment="Center" />
+                            <TextBlock Text="与你同行"
+                                       FontSize="9"
+                                       Foreground="#9FBBD9"
+                                       HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel VerticalAlignment="Bottom"
+                                Margin="28,0,28,26"
+                                Spacing="4">
+                        <TextBlock Text="晴雨工具箱"
+                                   FontSize="42"
+                                   FontWeight="Bold"
+                                   Foreground="White" />
+                        <TextBlock Text="QING YU TOOLBOX"
+                                   FontSize="12"
+                                   FontWeight="DemiBold"
+                                   Foreground="#A9C4E4" />
+                        <TextBlock Text="ADB · Fastboot · 刷机 · 备份 · 投屏，一个窗口全搞定"
+                                   FontSize="12.5"
+                                   Margin="0,8,0,0"
+                                   Foreground="#D3E1F3"
+                                   TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+                            <Border Padding="10,4" CornerRadius="18" Background="#3A2E7FF7">
+                                <TextBlock Text="{Binding VersionText}" FontSize="11.5" Foreground="White" />
+                            </Border>
+                            <Border Padding="10,4" CornerRadius="18" Background="#2A6E82A0">
+                                <TextBlock Text="GPL-3.0" FontSize="11.5" Foreground="#DBE8F7" />
+                            </Border>
+                            <Border Padding="10,4" CornerRadius="18" Background="#2A6E82A0">
+                                <TextBlock Text="Windows / Linux / macOS" FontSize="11.5" Foreground="#DBE8F7" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="RAIN  OR  SHINE  ·  ALWAYS  WITH  YOU"
+                                   FontSize="10"
+                                   Margin="2,14,0,0"
+                                   Foreground="#7E9BB8" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!--  右栏  -->
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="12">
+
+                    <!--  设备概览  -->
+                    <Border Background="{StaticResource QyCardBg}"
+                            BorderBrush="{StaticResource QyCardBorder}"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="16,14">
+                        <StackPanel Spacing="10">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right"
+                                        Background="Transparent"
+                                        Padding="4"
+                                        ToolTip.Tip="刷新设备信息"
+                                        Command="{Binding RefreshCommand}">
+                                    <avalonia:MaterialIcon Kind="RefreshCircle" Width="15" Height="15" Foreground="#7FA6D8" />
+                                </Button>
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <avalonia:MaterialIcon Kind="CellphoneLink" Width="16" Height="16" Foreground="{StaticResource QyHi}" />
+                                    <TextBlock Text="设备概览" FontSize="15" FontWeight="DemiBold" Foreground="#E8F1FC" />
+                                </StackPanel>
+                            </DockPanel>
+
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Border Grid.Column="0"
+                                        Width="30" Height="30"
+                                        CornerRadius="8"
+                                        Background="{StaticResource QyTileBg}"
+                                        VerticalAlignment="Center">
+                                    <avalonia:MaterialIcon Kind="CellphoneArrowDown" Width="16" Height="16"
+                                                           Foreground="#7FA6D8"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Spacing="1">
+                                    <TextBlock Text="设备" FontSize="10.5" Foreground="{StaticResource QyTextFaint}" />
+                                    <TextBlock Text="{Binding DeviceName}" FontSize="13.5" FontWeight="DemiBold"
+                                               Foreground="#E8F1FC"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="Auto,*">
+                                <Border Grid.Column="0"
+                                        Width="30" Height="30"
+                                        CornerRadius="8"
+                                        Background="{StaticResource QyTileBg}"
+                                        VerticalAlignment="Center">
+                                    <avalonia:MaterialIcon Kind="LanConnect" Width="16" Height="16"
+                                                           Foreground="#7FA6D8"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Spacing="1">
+                                    <TextBlock Text="状态" FontSize="10.5" Foreground="{StaticResource QyTextFaint}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <Ellipse Width="6" Height="6" Fill="#3FD08A" VerticalAlignment="Center"
+                                                 IsVisible="{Binding IsConnected}" />
+                                        <TextBlock Text="{Binding DeviceStatus}" FontSize="13" Foreground="#CFE0F2" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Spacing="5" Margin="0,2,0,0">
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <avalonia:MaterialIcon Kind="Battery70" Width="14" Height="14" Foreground="#7FA6D8" />
+                                        <TextBlock Text="电量" FontSize="11.5" Foreground="{StaticResource QyTextDim}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{Binding BatteryPercent}"
+                                               FontSize="13" FontWeight="DemiBold" Foreground="#E8F1FC" />
+                                </Grid>
+                                <ProgressBar Height="5" Minimum="0" Maximum="100" Value="{Binding BatteryValue}"
+                                             Foreground="{StaticResource QyHi}" Background="{StaticResource QyTrack}"
+                                             CornerRadius="3" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="5">
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <avalonia:MaterialIcon Kind="Memory" Width="14" Height="14" Foreground="#7FA6D8" />
+                                        <TextBlock Text="内存" FontSize="11.5" Foreground="{StaticResource QyTextDim}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{Binding MemoryPercent}"
+                                               FontSize="13" FontWeight="DemiBold" Foreground="#E8F1FC" />
+                                </Grid>
+                                <ProgressBar Height="5" Minimum="0" Maximum="100" Value="{Binding MemoryValue}"
+                                             Foreground="{StaticResource QyHi}" Background="{StaticResource QyTrack}"
+                                             CornerRadius="3" />
+                                <TextBlock Text="{Binding MemoryDetail}" FontSize="10.5"
+                                           Foreground="{StaticResource QyTextFaint}"
+                                           IsVisible="{Binding IsConnected}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="5">
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <avalonia:MaterialIcon Kind="Harddisk" Width="14" Height="14" Foreground="#7FA6D8" />
+                                        <TextBlock Text="存储" FontSize="11.5" Foreground="{StaticResource QyTextDim}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{Binding StoragePercent}"
+                                               FontSize="13" FontWeight="DemiBold" Foreground="#E8F1FC" />
+                                </Grid>
+                                <ProgressBar Height="5" Minimum="0" Maximum="100" Value="{Binding StorageValue}"
+                                             Foreground="{StaticResource QyHi}" Background="{StaticResource QyTrack}"
+                                             CornerRadius="3" />
+                                <TextBlock Text="{Binding StorageDetail}" FontSize="10.5"
+                                           Foreground="{StaticResource QyTextFaint}"
+                                           IsVisible="{Binding IsConnected}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!--  快捷操作  -->
+                    <Border Background="{StaticResource QyCardBg}"
+                            BorderBrush="{StaticResource QyCardBorder}"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="16,14">
+                        <StackPanel Spacing="10">
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <avalonia:MaterialIcon Kind="FlashOn" Width="16" Height="16" Foreground="{StaticResource QyHi}" />
+                                <TextBlock Text="快捷操作" FontSize="15" FontWeight="DemiBold" Foreground="#E8F1FC" />
+                            </StackPanel>
+
+                            <Grid ColumnDefinitions="*,10,*" RowDefinitions="Auto,10,Auto">
+                                <Button Grid.Row="0" Grid.Column="0" Height="58"
+                                        Background="{StaticResource QyTileBg}"
+                                        BorderBrush="{StaticResource QyCardBorder}"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Command="{Binding RebootCommand}" CommandParameter="system">
+                                    <StackPanel Spacing="5" HorizontalAlignment="Center">
+                                        <avalonia:MaterialIcon Kind="Restart" Width="20" Height="20" Foreground="#7FB0F5" HorizontalAlignment="Center" />
+                                        <TextBlock Text="重启系统" FontSize="12" Foreground="#DCE9F8" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Grid.Row="0" Grid.Column="2" Height="58"
+                                        Background="{StaticResource QyTileBg}"
+                                        BorderBrush="{StaticResource QyCardBorder}"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Command="{Binding RebootCommand}" CommandParameter="recovery">
+                                    <StackPanel Spacing="5" HorizontalAlignment="Center">
+                                        <avalonia:MaterialIcon Kind="RestartAlert" Width="20" Height="20" Foreground="#7FB0F5" HorizontalAlignment="Center" />
+                                        <TextBlock Text="进入 Recovery" FontSize="12" Foreground="#DCE9F8" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Grid.Row="2" Grid.Column="0" Height="58"
+                                        Background="{StaticResource QyTileBg}"
+                                        BorderBrush="{StaticResource QyCardBorder}"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Command="{Binding RebootCommand}" CommandParameter="fastboot">
+                                    <StackPanel Spacing="5" HorizontalAlignment="Center">
+                                        <avalonia:MaterialIcon Kind="CellphoneArrowDown" Width="20" Height="20" Foreground="#7FB0F5" HorizontalAlignment="Center" />
+                                        <TextBlock Text="进入 Fastboot" FontSize="12" Foreground="#DCE9F8" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Grid.Row="2" Grid.Column="2" Height="58"
+                                        Background="{StaticResource QyTileBg}"
+                                        BorderBrush="{StaticResource QyCardBorder}"
+                                        BorderThickness="1"
+                                        CornerRadius="12"
+                                        Command="{Binding ScreenshotCommand}">
+                                    <StackPanel Spacing="5" HorizontalAlignment="Center">
+                                        <avalonia:MaterialIcon Kind="CameraOutline" Width="20" Height="20" Foreground="#7FB0F5" HorizontalAlignment="Center" />
+                                        <TextBlock Text="截图到电脑" FontSize="12" Foreground="#DCE9F8" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+
+                            <Button HorizontalAlignment="Stretch"
+                                    Height="34"
+                                    Background="Transparent"
+                                    BorderBrush="{StaticResource QyCardBorder}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Command="{Binding RebootCommand}" CommandParameter="edl">
+                                <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                                    <avalonia:MaterialIcon Kind="ServerPlus" Width="14" Height="14" Foreground="#8FA9C8" />
+                                    <TextBlock Text="进入 EDL 模式" FontSize="11.5" Foreground="#ACBFD6" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <!--  晴雨终端  -->
+                    <Border Background="{StaticResource QyCardBg}"
+                            BorderBrush="{StaticResource QyCardBorder}"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Padding="16,14">
+                        <StackPanel Spacing="10">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right"
+                                        Background="Transparent"
+                                        Padding="4"
+                                        ToolTip.Tip="清空输出"
+                                        Command="{Binding ClearLogCommand}">
+                                    <avalonia:MaterialIcon Kind="Broom" Width="15" Height="15" Foreground="#7FA6D8" />
+                                </Button>
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <avalonia:MaterialIcon Kind="Console" Width="16" Height="16" Foreground="{StaticResource QyHi}" />
+                                    <TextBlock Text="晴雨终端" FontSize="15" FontWeight="DemiBold" Foreground="#E8F1FC" />
+                                </StackPanel>
+                            </DockPanel>
+
+                            <TextBox Classes="QyPlain"
+                                     Name="LogBox"
+                                     Text="{Binding LogText}"
+                                     IsReadOnly="True"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     Height="74"
+                                     Foreground="#C9D8EA"
+                                     Padding="10,8"
+                                     FontFamily="Consolas,Menlo,monospace"
+                                     FontSize="11.5"
+                                     VerticalContentAlignment="Top" />
+
+                            <Grid ColumnDefinitions="*,8,Auto">
+                                <TextBox Grid.Column="0"
+                                         Classes="QyPlain"
+                                         Name="CommandBox"
+                                         KeyDown="CommandBox_OnKeyDown"
+                                         Watermark="输入命令，例如 pm list packages | grep qq"
+                                         Text="{Binding CommandInput}"
+                                         Foreground="#C9D8EA"
+                                         Padding="10,7"
+                                         FontFamily="Consolas,Menlo,monospace"
+                                         FontSize="11.5" />
+                                <Button Grid.Column="2" Width="76" Height="34"
+                                        CornerRadius="10"
+                                        Background="#2C6FE0"
+                                        Foreground="White"
+                                        FontSize="12.5"
+                                        HorizontalContentAlignment="Center"
+                                        Command="{Binding RunCommandCommand}">
+                                    <TextBlock Text="运行" FontSize="12.5" FontWeight="DemiBold" Foreground="White" />
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</UserControl>

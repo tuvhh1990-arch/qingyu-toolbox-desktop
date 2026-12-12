@@ -1,0 +1,30 @@
+# 更新日志
+
+## 1.0.5
+
+以 1.0.4 的发布包为基础做了一轮排错与修补，重点是「Magisk 打补丁必定失败」和「出错没有任何线索」这两类问题。
+
+### 修复
+
+- **Magisk / KernelSU 引导修补不可用**：发布包里缺 `APK/Magisk-*.apk`、`Bin/magiskboot.exe`、`Bin/MagiskPatcher.csv` 三个资源，导致点「修补引导」必然失败
+  - `build-windows.yml` 新增 `Bundle Magisk patch assets` 步骤，从 `Uotan-Dev/UotanToolboxNT.Binary` 的 Windows 目录拉取三件套并校验
+  - `Verify tools` 增加对应断言，缺任何一个直接让 CI 失败，不再静默出残包
+- **Windows 下 magiskboot 路径少了 `.exe` 后缀**（`MagiskPatch.cs`）：改为按平台解析，并兼容 `Bin/MagiskPatcher/` 子目录
+- **资源缺失时的报错不可读**（`MagiskPatch.cs`）：修补前先校验 CSV 与 magiskboot，直接提示缺了哪个文件、放哪里
+- **APK 只能认死 `Magisk-v30.6.apk`**（`Program.cs`）：改为扫描 `APK` 目录，优先取文件名含 Magisk 的 apk，升级 Magisk 版本不用改代码
+- **锁 BL 的结果提示显示成键名**（`Resources.resx` / `Resources.zh-CN.resx`）：补上 `Basicflash_LockSucc`、`Basicflash_LockFailed` 两条中英文案
+- **启动时用 `File.Exists` 判断目录**（`Program.cs`）：4 处改为始终 `CreateDirectory`，语义正确且不再每次白跑
+- **检查更新在限流/被墙时直接抛异常**（`UpdateChecker.cs`）：改用 `JObject` 解析避免 `RuntimeBinderException`；API 不可用时退回到 `releases/latest` 的 302 跳转地址解析版本号
+- **关于页链接写错**（`SettingsView.axaml`）：`https://https://github.com/...` 修正为单个协议头
+- **依赖漏洞**：`Tmds.DBus.Protocol` 0.20.0 → 0.21.3，消除 NU1903（GHSA-xrw6-gwf8-vvr9）
+- **CI 里写死的旧仓库路径**（`windows.yml`、`macos.yml`、`linux_all.yml`、`linux_deb.yml`）：改用 `${{ github.workspace }}`，NuGet 源与打包元数据地址同步到本仓库
+
+### 新增
+
+- **崩溃日志**：`Program.Main` 挂了 `AppDomain.UnhandledException` / `TaskScheduler.UnobservedTaskException`，异常写入 `Log/error.log`（带时间、阶段、异常类型、堆栈），程序不再“闪退且无痕”
+
+### 已知限制
+
+- 仍有 151 条可空引用类编译警告，集中在 `WiredflashView`、`BasicflashView`、`CustomizedflashView`、`ModifypartitionView`，多为 `(bool)CheckBox.IsChecked` 这类写法，属于潜在 `InvalidOperationException` 风险，需要逐处人工确认后再改
+- 仓库内 91 处 `catch {}` 会吞掉底层错误，暂时只保证异常有日志兜底，未逐处细化
+- macOS / Linux 打包工作流仍是上游遗留，未做实测

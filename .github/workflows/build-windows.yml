@@ -1,0 +1,125 @@
+name: Build Windows
+
+permissions:
+  contents: write
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  release:
+    types: [published]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish win-x64
+        run: >
+          dotnet publish UotanToolbox/UotanToolbox.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=false -p:DebugType=none
+          -o dist/qingyu-toolbox-win-x64
+
+      - name: Bundle real platform-tools
+        shell: pwsh
+        run: |
+          # 官方 Android platform-tools：真实的 adb / fastboot 及依赖 dll
+          Invoke-WebRequest -Uri "https://dl.google.com/android/repository/platform-tools-latest-windows.zip" -OutFile "pt.zip"
+          Expand-Archive "pt.zip" -DestinationPath "pt_x" -Force
+          $bin = "dist\qingyu-toolbox-win-x64\Bin\platform-tools"
+          New-Item -ItemType Directory -Force $bin | Out-Null
+          Copy-Item "pt_x\platform-tools\*" $bin -Recurse -Force
+          if (-not (Test-Path "$bin\adb.exe")) { throw "adb.exe 未就位" }
+
+      - name: Bundle scrcpy
+        shell: pwsh
+        run: |
+          $bin = "dist\qingyu-toolbox-win-x64\Bin\platform-tools"
+          try {
+            Invoke-WebRequest -Uri "https://github.com/Genymobile/scrcpy/releases/download/v2.4/scrcpy-win64-v2.4.zip" -OutFile "scrcpy.zip"
+            Expand-Archive "scrcpy.zip" -DestinationPath "scrcpy_x" -Force
+            Copy-Item "scrcpy_x\scrcpy-win64-v2.4\*" $bin -Recurse -Force
+            Write-Host "scrcpy 已打包"
+          } catch {
+            Write-Warning "scrcpy 下载失败，跳过投屏组件：$_"
+          }
+
+      - name: Bundle 7za
+        shell: pwsh
+        run: |
+          # 7-Zip 官方命令行（Magisk / 高级线刷解包要用），走 NuGet 包最稳定
+          Invoke-WebRequest -Uri "https://www.nuget.org/api/v2/package/7-Zip.CommandLine/18.1.0" -OutFile "7zcli.nupkg"
+          Expand-Archive "7zcli.nupkg" -DestinationPath "7zcli_x" -Force
+          $bin7z = "dist\qingyu-toolbox-win-x64\Bin\7z"
+          New-Item -ItemType Directory -Force $bin7z | Out-Null
+          Copy-Item "7zcli_x\tools\x64\7za.exe" "$bin7z\7za.exe" -Force
+          if (-not (Test-Path "$bin7z\7za.exe")) { throw "7za.exe 未就位" }
+
+      - name: Bundle Magisk patch assets
+        shell: pwsh
+        run: |
+          # Magisk 一键 root 需要三件套：APK、magiskboot.exe、版本支持表 CSV
+          $root = "dist\qingyu-toolbox-win-x64"
+          $base = "https://raw.githubusercontent.com/Uotan-Dev/UotanToolboxNT.Binary/main/Windows"
+          New-Item -ItemType Directory -Force "$root\APK" | Out-Null
+          New-Item -ItemType Directory -Force "$root\Bin" | Out-Null
+          Invoke-WebRequest -Uri "$base/APK/Magisk-v30.6.apk" -OutFile "$root\APK\Magisk-v30.6.apk"
+          Invoke-WebRequest -Uri "$base/Bin/MagiskPatcher.csv" -OutFile "$root\Bin\MagiskPatcher.csv"
+          Invoke-WebRequest -Uri "$base/Bin/magiskboot.exe" -OutFile "$root\Bin\magiskboot.exe"
+          foreach ($f in @("$root\APK\Magisk-v30.6.apk", "$root\Bin\MagiskPatcher.csv", "$root\Bin\magiskboot.exe")) {
+            if (-not (Test-Path $f)) { throw "Magisk 资源未就位：$f" }
+          }
+
+      - name: Verify tools
+        shell: pwsh
+        run: |
+          $bin = "dist\qingyu-toolbox-win-x64\Bin\platform-tools"
+          Get-ChildItem $bin | Select-Object Name, Length | Format-Table
+          if (-not (Test-Path "$bin\adb.exe")) { throw "缺少 adb.exe，真机无法识别" }
+          if (-not (Test-Path "$bin\fastboot.exe")) { throw "缺少 fastboot.exe" }
+          if (-not (Test-Path "dist\qingyu-toolbox-win-x64\Bin\7z\7za.exe")) { throw "缺少 7za.exe" }
+          if (-not (Test-Path "dist\qingyu-toolbox-win-x64\Bin\magiskboot.exe")) { throw "缺少 magiskboot.exe，无法打 Magisk 补丁" }
+          if (-not (Test-Path "dist\qingyu-toolbox-win-x64\Bin\MagiskPatcher.csv")) { throw "缺少 MagiskPatcher.csv" }
+          if (-not (Get-ChildItem "dist\qingyu-toolbox-win-x64\APK\*.apk" -ErrorAction SilentlyContinue)) { throw "缺少 Magisk APK" }
+
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path dist/qingyu-toolbox-win-x64/* -DestinationPath "dist/qingyu-toolbox-win-x64.zip" -Force
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (Test-Path $iscc) {
+            & $iscc "installer\qingyu-toolbox.iss"
+            if (-not (Get-ChildItem "dist\qingyu-toolbox-*-setup.exe" -ErrorAction SilentlyContinue)) { throw "安装包未生成" }
+          } else {
+            Write-Warning "未找到 Inno Setup，跳过安装包构建"
+          }
+
+      - name: List output
+        shell: pwsh
+        run: Get-ChildItem dist | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qingyu-toolbox-win-x64
+          path: |
+            dist/qingyu-toolbox-win-x64.zip
+            dist/qingyu-toolbox-*-setup.exe
+
+      - name: Attach to release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/qingyu-toolbox-win-x64.zip
+            dist/qingyu-toolbox-*-setup.exe
