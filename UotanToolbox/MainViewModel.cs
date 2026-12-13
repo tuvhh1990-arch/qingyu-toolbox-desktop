@@ -59,7 +59,7 @@ public partial class MainViewModel : ObservableObject
     private void ApplySkinVisual(bool qingyu)
     {
         SkinPageBackground = qingyu ? new SolidColorBrush(Color.Parse("#0B1524")) : Brushes.Transparent;
-        SkinBackdropOpacity = qingyu ? 0.10 : 0.62;
+        SkinBackdropOpacity = qingyu ? 0.10 : 0.42;
         SkinSideMenuBackground = qingyu ? new SolidColorBrush(Color.Parse("#0C1826")) : Brushes.Transparent;
         SkinWindowBackground = qingyu ? new SolidColorBrush(Color.Parse("#0B1524")) : Brushes.Transparent;
     }

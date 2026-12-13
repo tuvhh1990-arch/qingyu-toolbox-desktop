@@ -35,7 +35,7 @@ public partial class MainView : SukiWindow
     public MainView()
     {
         InitializeComponent();
-        Bitmap bitmap = new Bitmap(AssetLoader.Open(new Uri("avares://QingyuToolbox/Assets/OIG.N5o-removebg-preview.png")));
+        Bitmap bitmap = new Bitmap(AssetLoader.Open(new Uri("avares://QingyuToolbox/Assets/icon-256.png")));
         Icon = new WindowIcon(bitmap);
         SetSystemDecorationsBasedOnPlatform();
         _windowsResizerHook = WindowsAspectRatioResizer.Attach(this, AspectRatio);
